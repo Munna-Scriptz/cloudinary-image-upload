@@ -1,0 +1,171 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+@import "tailwindcss";
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+/* ------------------------- Themes -------------------------  */
+@theme {
+  /* Brand Core */
+  --color-primary: #C15F3C;
+  --color-bg: #F7F5F0;
+  --color-secondary: #2c2a27;
+
+  /* Warm Cream Surfaces */
+  --color-colWhite: #FFFEFA;
+  --color-colWhite90: #F4F0E8;
+  --color-colWhite60: #EAE4D9;
+  --color-colWhite50: #DED6C9;
+
+  /* Text & Typography */
+  --color-subTxt: #82796F;
+  --color-txtBlack: #292722;
+  --color-txtWhite: #FFFEFA;
+
+  /* Borders */
+  --color-border: #E8E1D7;
+
+  /* Trading Signals */
+  --color-actionGreen: #56856A;
+  --color-actionRed: #C65B4B;
+
+  /* Typography */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary Brand Gradient */
+  --background-image-primary-gradient: linear-gradient(
+    115deg,
+    #B85A3B 0%,
+    #C97855 45%,
+    #D99B79 100%
+  );
+
+  /* Claude-inspired Warm Text Gradient */
+  --background-image-text-gradient: linear-gradient(
+    110deg,
+    #B95D3F 0%,
+    #D17D5C 45%,
+    #E4A47F 100%
+  );
+
+  /* Warm Ambient Background Gradient */
+  --background-image-cream-gradient: linear-gradient(
+    135deg,
+    #F9F6EF 0%,
+    #F4EDE3 45%,
+    #F8F2E9 100%
+  );
+
+  /* Soft Terracotta Glow */
+  --background-image-glow-gradient: radial-gradient(
+    ellipse at top,
+    rgba(193, 95, 60, 0.13) 0%,
+    rgba(217, 155, 121, 0.07) 35%,
+    transparent 70%
+  );
+
+  /* Glass / Translucent Background */
+  --background-color-glass: color-mix(
+    in oklab,
+    var(--color-bg) 90%,
+    transparent
+  );
+}
+
+/* ------------------------- Common css -------------------------  */
+body {
+  background-color: var(--background-color-glass);
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+button {
+  cursor: pointer;
+}
+/* ------------------- horizontal Text Scroll ---------------------- */
+.marquee-track {
+  min-width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ------------------- Custom Cursor ---------------------- */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+.custom-cursor-active input,
+.custom-cursor-active textarea,
+.custom-cursor-active [contenteditable="true"] {
+  cursor: auto !important;
+}
+/* ------------------- Animations ---------------------- */
+/* animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 70s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.marquee-wrapper {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(70, 69, 69) 8%,
+    rgb(37, 37, 37) 92%,
+    transparent
+  );
+}
+
+.container {
+  width: 100%;
+  @media (width >=40rem
+
+ /* 640px */) {
+    max-width: 40rem /* 640px */;
+  }
+
+  @media (width >=48rem
+
+ /* 768px */) {
+    max-width: 60rem /* 768px */;
+  }
+
+  @media (width >=64rem
+
+ /* 1024px */) {
+    max-width: 77rem /* 1024px */;
+  }
+
+  @media (width >=80rem
+
+ /* 1280px */) {
+    max-width: 84rem /* 1280px */;
+  }
+
+  @media (width >=88rem
+
+ /* 1280px */) {
+    max-width: 90rem /* 1280px */;
+  }
+
+  @media (width >=96rem
+
+ /* 1536px */) {
+    max-width: 96rem /* 1536px */;
+  }
+}
